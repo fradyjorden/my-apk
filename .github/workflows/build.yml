@@ -21,14 +21,17 @@ jobs:
     - name: Setup Android SDK
       uses: android-actions/setup-android@v4
 
-    # --- هذا هو التعديل الأساسي ---
-    # إنشاء Gradle Wrapper محلياً بدلاً من استخدام إجراء التخزين المؤقت
+    # تثبيت المنصة المطلوبة (API 35) وأدوات البناء
+    - name: Install Android Platform 35
+      run: |
+        yes | sdkmanager --licenses > /dev/null
+        sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
     - name: Generate Gradle Wrapper
       run: gradle wrapper
 
     - name: Build with Gradle
       run: ./gradlew assembleDebug
-    # -----------------------------
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
