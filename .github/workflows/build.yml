@@ -21,7 +21,6 @@ jobs:
     - name: Setup Android SDK
       uses: android-actions/setup-android@v4
 
-    # تثبيت المنصة المطلوبة (API 35) وأدوات البناء
     - name: Install Android Platform 35
       run: |
         yes | sdkmanager --licenses > /dev/null
